@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "terms_url": "https://open.toronto.ca/open-data-licence/",
+  "terms_sha256": "f07aeb91897c0c397d8450c8609f98900bd3c37a0fb08f5c26ef718fc7a3e87e",
+  "terms_origin": "live fetch",
+  "documentation_url": "https://open.toronto.ca/dataset/committee-of-adjustment-applications/",
+  "documentation_sha256": "699045517afa277a1381bdbe6b5c89879fd33c733422b454c4d7bc66e9419602",
+  "documentation_captured": true,
+  "quoted_excerpt": "The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

@@ -1,0 +1,152 @@
+{
+  "construction": {
+    "access_recipe": "GET the 15.6 MB CSV from the resource URL (or the equivalent datastore dump), with no account, key or join. Read with pandas.read_csv(dtype=str) so that REFERENCE_FILE# and POSTAL keep leading characters; parse IN_DATE as an ISO datetime; normalise C_OF_A_DESCISION by stripping and case-folding; immediately drop CONTACT_NAME, CONTACT_PHONE and CONTACT_EMAIL; deduplicate on REFERENCE_FILE# keeping the row with the latest FINALDATE; then apply the Approved/Refused filter, the 2017-07-01 floor, the non-null input filter and the split windows. No external data and no cross-file joins are needed.",
+    "expected_size": "34,459 rows and 15,660,574 bytes observed for the CSV resource. After restricting to Approved/Refused decisions, 2017+ filings and complete intake fields, expect roughly 25,000-29,000 rows (the exact count is computed at build time).",
+    "format": "A single CSV resource with 40 published columns, one row per application; the same table is also published as XML and JSON.",
+    "source_examples": "Observed values: APPLICATION_TYPE='MV'; SUB_TYPE='New Res dwellings <= 3 units' and 'Add/Alt to Existing Res <= 3 units'; WORK_TYPE='New R Building', 'R Addition', 'Other'; ZONING_DESIGNATION='R (d0.6) (x931) (ZAP)' and 'RD (f6.0; a185; d0.75)(ZAP)'; PLANNING_DISTRICT='Toronto East York'; POSTAL='M4S'. Decision counts across the whole resource: Approved 27,206; Refused 2,362; Deferred 288; Withdrawn 743; 'Approved with Conditions' 23; about 3,837 other or blank values."
+  },
+  "dataset_id": "toronto-coa-refusal",
+  "evidence": [
+    {
+      "claim": "The licence grants worldwide, royalty-free, perpetual, non-exclusive rights including commercial use.",
+      "quote": "The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below.",
+      "url": "https://open.toronto.ca/open-data-licence/"
+    },
+    {
+      "claim": "The licensee may publish and distribute the information, so redistribution is permitted.",
+      "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose.",
+      "url": "https://open.toronto.ca/open-data-licence/"
+    },
+    {
+      "claim": "Required attribution statement when no publisher-specific statement is supplied.",
+      "quote": "Contains information licensed under the Open Government Licence \u2013 Toronto.",
+      "url": "https://open.toronto.ca/open-data-licence/"
+    },
+    {
+      "claim": "The licence does not cover personal information, which is why the contact columns are dropped.",
+      "quote": "\u201cPersonal Information\u201d means \u201cpersonal information\u201d as defined in subsection 2(1) of the Ontario Municipal Freedom of Information and Protection of Privacy Act.",
+      "url": "https://open.toronto.ca/open-data-licence/"
+    },
+    {
+      "claim": "The dataset covers minor variance and consent applications heard by the Committee of Adjustment.",
+      "quote": "This dataset includes information about applications submitted to the Committee of Adjustment for minor variances to zoning by-laws, and consents.",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=committee-of-adjustment-applications"
+    },
+    {
+      "claim": "The 'Closed Applications since 2017' CSV resource holds 34,459 records.",
+      "quote": "\"record_count\": 34459",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=committee-of-adjustment-applications"
+    },
+    {
+      "claim": "27,206 records carry the decision value 'Approved'.",
+      "quote": "\"total\": 27206",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=0&filters=%7B%22C_OF_A_DESCISION%22%3A%22Approved%22%7D"
+    },
+    {
+      "claim": "2,362 records carry the decision value 'Refused'.",
+      "quote": "\"total\": 2362",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=0&filters=%7B%22C_OF_A_DESCISION%22%3A%22Refused%22%7D"
+    },
+    {
+      "claim": "Intake fields such as SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are populated on the application record alongside the later decision field.",
+      "quote": "\"SUB_TYPE\":\"Add/Alt to Existing Res <= 3 units\",\"WORK_TYPE\":\"R Addition\"",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3"
+    },
+    {
+      "claim": "The table contains very old filings that closed late, with blank decisions, so a filing-date floor is required.",
+      "quote": "\"IN_DATE\":\"2000-08-31T00:00:00\"",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&sort=IN_DATE%20asc&limit=2"
+    }
+  ],
+  "limitations": [
+    "Refusal is a minority outcome (2,362 of 29,568 Approved+Refused records, about 8%), so plain accuracy is dominated by an always-approve rule; the task is only informative under ranking or threshold metrics, which are not measured here.",
+    "The resource is defined by closure, not filing: pre-2017 filings appear only if they closed late, so they are excluded. The earliest row is a 2000 filing with a blank decision and STATUSDESC 'Cancelled'.",
+    "Withdrawn, deferred, 'Approved with Conditions' and blank-decision records are excluded, which conditions the cohort on reaching a contested decision; withdrawal may itself follow an expected refusal.",
+    "No official prose field dictionary is published: the CKAN schema gives names and types only, so meanings here are inferred from the City's programme description and from sampled values. The source misspells C_OF_A_DESCISION and OMB_DESCISION; those names are preserved literally.",
+    "The publication does not state exactly when SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are stamped. They are treated as intake fields because they describe the application as filed, but if staff revise them during review this would be a mild post-decision-instant leak.",
+    "WARD_NUMBER and WARD_NAME are not comparable across the 2018 ward-boundary change, so ward is not used as a feature; PLANNING_DISTRICT and COMMUNITY are used instead.",
+    "Zoning and policy changed materially over the window (ZAP-era designations, the 2023 multiplex rules, COVID-era virtual hearings), so the chronological holdout is a real distribution shift, not a clean replication.",
+    "'Approved' is coarse: conditions attached to an approval are not captured, and 'Approved with Conditions' exists as a separate, rare value (23 records).",
+    "DESCRIPTION is applicant-written, varies in length and specificity, and can omit the actual variance requested, so it is a noisy text feature.",
+    "Repeat applications at the same address exist. No prior-application, prior-decision or address-history features are used, but residual dependence between rows remains possible.",
+    "OGL-Toronto excludes personal information and third-party rights. The CONTACT_* columns are dropped, but DESCRIPTION is applicant-authored and may contain identifying detail such as names, so it should be scrubbed before any redistribution of the derived dataset."
+  ],
+  "reason": "A directly downloadable 15.6 MB CSV (34,459 rows) from the City of Toronto with a recorded final adjudication field (C_OF_A_DESCISION), intake-stamped application attributes, published field schema, and an explicit OGL-Toronto grant that permits commercial reuse and redistribution with attribution. The label is a genuine discretionary refusal rather than a copy of an input, and the only material costs are a minority base rate (~8%) and the absence of prose field definitions.",
+  "source": {
+    "attribution": "Contains information licensed under the Open Government Licence \u2013 Toronto.",
+    "citation": "",
+    "documentation_url": "https://open.toronto.ca/dataset/committee-of-adjustment-applications/",
+    "license": "Open Government Licence - Toronto (version 1.0)",
+    "publisher": "City of Toronto (City of Toronto Open Data Portal)",
+    "redistribution": true,
+    "terms_excerpt": "The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below.",
+    "terms_url": "https://open.toronto.ca/open-data-licence/",
+    "urls": [
+      "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/260e1356-dce6-48e2-afa0-e71d70cd6406/resource/f5c58947-ffc8-4c0a-965b-9f7868334328/download/closed-applications-since-2017.csv",
+      "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/9c97254e-5460-4799-896f-c7823413c81c"
+    ]
+  },
+  "task": {
+    "decision_user": "The four Committee of Adjustment panels (citizen members) render the decision; the prediction is consumed at filing by the applicant's planning consultant or agent, and by City planning staff auditing where refusal risk concentrates.",
+    "features": [
+      {
+        "availability": "Intake application class; current snapshot shows populated values but no historical field-stamp ledger is supplied.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Application class code recorded at intake; the sampled minor-variance records use MV. Other application classes may exist in the source and are not force-coded; a blank value removes the row under the frozen non-missing rule.",
+        "name": "APPLICATION_TYPE"
+      },
+      {
+        "availability": "Intake sub-category; current snapshot shows populated values but exact historical revision timing is not documented.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Intake sub-category of the proposal, for example New Res dwellings <= 3 units or Add/Alt to Existing Res <= 3 units. Treated as intake-stamped; the publication does not document staff revision timing.",
+        "name": "SUB_TYPE"
+      },
+      {
+        "availability": "Intake work category; current snapshot shows populated values but exact historical revision timing is not documented.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Work category recorded at intake, for example New R Building, R Addition or Other. Treated as intake-stamped; the publication does not provide a prose field dictionary.",
+        "name": "WORK_TYPE"
+      },
+      {
+        "availability": "Intake zoning string; current snapshot shows populated values but historical stamping is assumed because no prose field dictionary is published.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Zoning by-law designation string for the property at filing, for example R (d0.6) (x931) (ZAP); it encodes the standards from which relief is sought. The string is long-tailed and high cardinality, so it is declared as such; missing values are excluded, not imputed.",
+        "name": "ZONING_DESIGNATION"
+      },
+      {
+        "availability": "Intake planning district; current snapshot shows populated values.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Administrative planning district determined at intake, mapping to the panel that hears the file. Ward fields are not shipped because ward boundaries changed in 2018.",
+        "name": "PLANNING_DISTRICT"
+      },
+      {
+        "availability": "Intake community name; current snapshot shows populated values.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Neighbourhood or community name recorded for the property at intake.",
+        "name": "COMMUNITY"
+      },
+      {
+        "availability": "Intake forward sortation area; current snapshot shows populated values.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Forward sortation area recorded at intake, normally the first three characters of the postal code; treated as a coarse location feature, not a full address. Declared unit is that three-character locality frame.",
+        "name": "POSTAL"
+      },
+      {
+        "availability": "Applicant-supplied intake text; current snapshot shows populated values but content is not independently audited.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Applicant-supplied free text describing the proposal and the relief sought. It is variable-length and noisy, so it is declared as high cardinality, and it may contain identifying detail, so it should be scrubbed before redistribution.",
+        "name": "DESCRIPTION"
+      }
+    ],
+    "outcome_horizon": "The panel's decision after a public hearing. In sampled 2026 records the hearing fell roughly two to three months after IN_DATE (e.g. IN_DATE 2026-06-26 to HEARING_DATE 2026-08-19), with FINALDATE later still; the label is read from the closed record, never from the prediction-time row.",
+    "population": "Applications in the City of Toronto Closed Applications since 2017 table with nonblank REFERENCE_FILE#, deduplicated on that reference keeping the row with the latest FINALDATE; IN_DATE on or after 2017-07-01; a final C_OF_A_DESCISION exactly Approved or Refused; and non-missing APPLICATION_TYPE, SUB_TYPE, WORK_TYPE, ZONING_DESIGNATION, PLANNING_DISTRICT, COMMUNITY, POSTAL, DESCRIPTION and IN_DATE. Rows failing any of those conditions are dropped. The 2017-07-01 floor is required because the table is defined by closure, not filing; earlier filings appear only if they closed late.",
+    "prediction_time": "At application receipt (IN_DATE), before any hearing date exists. Only intake-recorded attributes and the applicant DESCRIPTION are used. IN_DATE itself is shipped as the time column only, declared as a carry column, and is not a model input. Later fields are excluded: HEARING_DATE, TIME_OF_MEETING, MEETING_LOCATION, APPEAL_EXPIRY_DATE, OMB_ORDER_DATE, OMB_DESCISION, ANYONE_OBJECT_AT_MEETING, NUMBER_OF_LOTS_CREATED, CONDITION_EXPIRY_DATE, STATUSDESC, FINALDATE, COMMUNITY_MEETING_DATE, COMMUNITY_MEETING_TIME, COMMUNITY_MEETING_LOCATION, APPLICATION_URL, CONTACT_NAME, CONTACT_PHONE and CONTACT_EMAIL.",
+    "question": "Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?",
+    "simple_references": "Always-approve majority control (refusal is about 8% of decided records); per-filing-year refusal rate; per-PLANNING_DISTRICT, per-APPLICATION_TYPE and per-SUB_TYPE rate tables; a keyword rule over DESCRIPTION for common relief types. No persistence or autoregressive term: each application is a one-shot event and no prior-application, prior-decision or lag features are shipped.",
+    "split_policy": "Chronological by IN_DATE, whole filing windows per split, no shuffling: train 2017-07-01 to 2020-06-30; purge 2020-07-01 to 2020-12-31; eval 2021-01-01 to 2021-12-31; purge 2022-01-01 to 2022-06-30; holdout 2022-07-01 to 2023-06-30. Rows outside these windows and rows inside the purge bands are discarded. The purge bands exist because a slow decision can straddle a boundary and because hearing practice changed during 2020-2021.",
+    "target": "1 if C_OF_A_DESCISION equals 'Refused' on the application's final Committee of Adjustment record; 0 if it equals 'Approved'. Records whose C_OF_A_DESCISION is 'Deferred', 'Withdrawn', 'Approved with Conditions', or blank are dropped, not treated as negatives.",
+    "usefulness": "The label is a discretionary adjudication, not a restatement of an input; the same zone and work type can be approved or refused depending on the relief requested and how the proposal is described. The zoning string and DESCRIPTION carry the substance of the request. Refusal is a minority outcome, so the task rewards ranking refusal risk above an approve-almost-everything rule."
+  },
+  "title": "Will a newly filed Toronto Committee of Adjustment application be refused? Forward refusal prediction at intake",
+  "verdict": "ready"
+}

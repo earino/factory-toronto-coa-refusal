@@ -1,0 +1,47 @@
+{
+  "name": "toronto-coa-refusal",
+  "description": "Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?",
+  "target": "refused",
+  "positive_label": 1,
+  "id_columns": [
+    "REFERENCE_FILE#"
+  ],
+  "columns": [
+    "REFERENCE_FILE#",
+    "IN_DATE",
+    "APPLICATION_TYPE",
+    "SUB_TYPE",
+    "WORK_TYPE",
+    "ZONING_DESIGNATION",
+    "PLANNING_DISTRICT",
+    "COMMUNITY",
+    "POSTAL",
+    "DESCRIPTION",
+    "refused"
+  ],
+  "rows": {
+    "train": 6505,
+    "eval": 2556,
+    "holdout": 1968
+  },
+  "positive_rate": {
+    "train": 0.08747117601844735,
+    "eval": 0.04968701095461659,
+    "holdout": 0.05741869918699187
+  },
+  "split": {
+    "eval": {
+      "end": "2022-01-01T00:00:00.000",
+      "start": "2021-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-07-01T00:00:00.000",
+      "start": "2022-07-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2020-07-01T00:00:00.000",
+      "start": "2017-07-01T00:00:00.000"
+    }
+  },
+  "split_description": "Chronological by IN_DATE, whole filing windows per split, no shuffling: train 2017-07-01 to 2020-06-30; purge 2020-07-01 to 2020-12-31; eval 2021-01-01 to 2021-12-31; purge 2022-01-01 to 2022-06-30; holdout 2022-07-01 to 2023-06-30. Rows outside these windows and rows inside the purge bands are discarded. The purge bands exist because a slow decision can straddle a boundary and because hearing practice changed during 2020-2021."
+}

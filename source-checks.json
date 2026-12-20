@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "check": "Required source fields are present in the downloaded CSV header",
+      "observed": "header_columns: 40; missing_names: []; duplicate_names: []",
+      "expected": "The 40 published CSV columns from the observed live header are present exactly once",
+      "passed": true
+    },
+    {
+      "check": "Published decision codes are counted and only exact approved and refused values are eligible labels",
+      "observed": "Approved: 27261; Refused: 2373; Deferred: 292; Withdrawn: 744; Approved with Conditions: 31; blank: 3633; other: 177; total: 34511",
+      "expected": "Approved and Refused are present; Deferred, Withdrawn, Approved with Conditions, blank and other values are recorded and excluded, never labelled negative",
+      "passed": true
+    },
+    {
+      "check": "Concrete publisher example values are present in the downloaded source",
+      "observed": "APPLICATION_TYPE contains 'MV': True; SUB_TYPE contains 'New Res dwellings <= 3 units': True; WORK_TYPE contains 'New R Building': True; ZONING_DESIGNATION contains 'R (d0.6) (x931) (ZAP)': True; PLANNING_DISTRICT contains 'Toronto East York': True; POSTAL contains 'M4S': True",
+      "expected": "The sampled values quoted in the source research appear in the live extract",
+      "passed": true
+    },
+    {
+      "check": "Application reference rows are deduplicated keeping the latest final date",
+      "observed": "source_rows: 34511; blank_reference_rows: 2828; duplicate_rows_removed: 3; retained_rows: 31680",
+      "expected": "One row per nonblank application reference with the latest FINALDATE; blank references are recorded and excluded from stable-ID output",
+      "passed": true
+    },
+    {
+      "check": "Only exact approved and refused decisions become binary labels",
+      "observed": "retained_decided_rows: 29613; excluded_rows_with_other_decisions: 2067; target_counts: {0: 27249, 1: 2364}",
+      "expected": "Approved maps to 0 and Refused maps to 1; other decisions are excluded and never mapped to 0",
+      "passed": true
+    },
+    {
+      "check": "Application receipt dates parse for included rows",
+      "observed": "unparseable_or_blank_rows: 0; parseable_rows: 29613",
+      "expected": "Every included row has a parseable IN_DATE; unparseable rows are excluded and counted, not imputed",
+      "passed": true
+    },
+    {
+      "check": "Receipt dates follow the published ISO calendar format inside the intake stamp frame",
+      "kind": "unit",
+      "observed": "nonblank_receipt_dates: 34511; iso_format_matches: 34511; iso_format_share: 1.0000; parsed_included_rows: 29613",
+      "expected": "The receipt field carries a calendar datetime with year-month-day hour-minute-second at intake, so the shipped time column is the same instant in the published day frame and is never shifted or re-derived",
+      "passed": true
+    },
+    {
+      "check": "Postal values sit in the forward sortation area frame used by the declared unit",
+      "kind": "unit",
+      "observed": "nonblank_postal_values: 33637; letter_digit_letter_prefix_matches: 33637; prefix_share: 1.0000; anomalies: 0",
+      "expected": "A Canadian forward sortation area begins with letter-digit-letter, so the shipped postal feature is the three-character locality frame, not a street address or a full six-character code; anomalies are counted and reported",
+      "passed": true
+    },
+    {
+      "check": "Filing date floor is applied to the frozen population",
+      "observed": "rows_before_2017-07-01: 3903; rows_on_or_after_floor: 25710; earliest_retained: 2017-07-04 00:00:00",
+      "expected": "IN_DATE on or after 2017-07-01; earlier filings are excluded because the table is defined by closure, not filing",
+      "passed": true
+    },
+    {
+      "check": "Declared intake features are non-missing on retained rows",
+      "observed": "missing_counts_by_feature: {'APPLICATION_TYPE': 0, 'SUB_TYPE': 1637, 'WORK_TYPE': 0, 'ZONING_DESIGNATION': 59, 'PLANNING_DISTRICT': 0, 'COMMUNITY': 5825, 'POSTAL': 523, 'DESCRIPTION': 16}; rows_dropped_for_missing_features: 7417; retained_rows: 18293",
+      "expected": "The frozen population requires every declared input to be non-missing at intake; missing values are excluded, not imputed as zero",
+      "passed": true
+    },
+    {
+      "check": "Fixed half-open split windows are populated and disjoint",
+      "observed": "split_stats: {'train': {'rows': 6505, 'min': '2017-07-04 00:00:00', 'max': '2020-06-30 00:00:00'}, 'eval': {'rows': 2556, 'min': '2021-01-04 00:00:00', 'max': '2021-12-31 00:00:00'}, 'holdout': {'rows': 1968, 'min': '2022-07-03 00:00:00', 'max': '2023-06-30 00:00:00'}}; rows_outside_all_windows: 7264",
+      "expected": "Train 2017-07-01 to 2020-07-01, eval 2021-01-01 to 2022-01-01, holdout 2022-07-01 to 2023-07-01; purge bands and outside rows are discarded",
+      "passed": true
+    },
+    {
+      "check": "Target values are binary and match the final decision mapping",
+      "observed": "target_counts: {0: 10220, 1: 809}; decision_match_failures: 0",
+      "expected": "Refused maps to 1 and Approved maps to 0 for every retained row",
+      "passed": true
+    },
+    {
+      "check": "Shipped application IDs are unique across all output rows",
+      "observed": "combined_rows: 11029; distinct_ids: 11029; duplicate_ids: 0",
+      "expected": "Zero duplicate application references after deduplication",
+      "passed": true
+    },
+    {
+      "check": "Written CSVs use exactly the declared ID, time, feature and target columns",
+      "observed": "declared_columns: ['REFERENCE_FILE#', 'IN_DATE', 'APPLICATION_TYPE', 'SUB_TYPE', 'WORK_TYPE', 'ZONING_DESIGNATION', 'PLANNING_DISTRICT', 'COMMUNITY', 'POSTAL', 'DESCRIPTION', 'refused']; post_hoc_columns_present: []",
+      "expected": "Identical columns in all three CSVs; only declared inputs plus ID, time and target",
+      "passed": true
+    }
+  ]
+}

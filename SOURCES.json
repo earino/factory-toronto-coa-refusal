@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://open.toronto.ca/open-data-licence/",
+    "bytes": 36200,
+    "sha256": "f07aeb91897c0c397d8450c8609f98900bd3c37a0fb08f5c26ef718fc7a3e87e",
+    "retrieved_at_unix": 1797748673.4416525,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://open.toronto.ca/dataset/committee-of-adjustment-applications/",
+    "bytes": 39523,
+    "sha256": "699045517afa277a1381bdbe6b5c89879fd33c733422b454c4d7bc66e9419602",
+    "retrieved_at_unix": 1797748674.1995282,
+    "transport_attempts": 1
+  },
+  "closed-applications-since-2017.csv": {
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/260e1356-dce6-48e2-afa0-e71d70cd6406/resource/f5c58947-ffc8-4c0a-965b-9f7868334328/download/closed-applications-since-2017.csv",
+    "bytes": 15694322,
+    "sha256": "7afafa487be10b15545b6aff73eb018890db273b55c96e66ff009d1b9d3be376",
+    "retrieved_at_unix": 1797748676.005924,
+    "transport_attempts": 1
+  }
+}

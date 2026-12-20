@@ -1,0 +1,344 @@
+{
+  "carry_columns": [
+    "IN_DATE"
+  ],
+  "contract": {
+    "limitations": [
+      "Retrospective research, not a forecasting claim: the source is a current snapshot of closed applications, with no historical publication ledger or full-row availability record.",
+      "No official prose field dictionary: meanings are inferred from the City programme description and sampled values; SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are assumed to be intake-stamped.",
+      "The table is defined by closure, not filing, so pre-2017 filings appear only if they closed late; the 2017-07-01 floor and fixed windows handle this.",
+      "Refusal is a minority outcome, about 8% of Approved plus Refused records; plain accuracy is dominated by an always-approve rule and no ranking metric is measured here.",
+      "Deferred, Withdrawn, Approved with Conditions, blank and other decisions are excluded, conditioning the cohort on reaching a contested final decision.",
+      "DESCRIPTION is applicant-written and may contain personal detail; CONTACT fields are dropped but DESCRIPTION should be scrubbed before redistribution.",
+      "Ward fields are not used because of the 2018 boundary change; PLANNING_DISTRICT and COMMUNITY are used instead.",
+      "Repeat applications at the same address remain possible; no prior-application, prior-decision or address-history features are shipped, so no label-derived rate or persistence term is carried across rows.",
+      "Zoning and hearing practice changed over 2017-2023, so the chronological holdout is a distribution-shift test, not a clean replication.",
+      "Unknown decision values are never mapped to negative labels; rows with other decisions are excluded.",
+      "Measurements declare a unit and frame only for the shipped receipt timestamp and the shipped postal field; no numeric magnitude column is shipped, so no unit conversion, threshold or external standard applies to this task.",
+      "The receipt timestamp is carried as the shipped time column and is not a model input; no feature is derived from it beyond the split window assignment."
+    ],
+    "selection": {
+      "evidence": "Eligibility uses IN_DATE and the final decision only to define inclusion and label; the shipped inputs are application intake fields plus the applicant DESCRIPTION. Later hearing, appeal, OMB, status, final-date and contact fields are excluded from features. The prediction instant is IN_DATE, before a hearing date exists.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "vintage": {
+      "evidence": "The supplied resource is the live City of Toronto Closed Applications since 2017 CSV resource (34,459 records observed in the publisher package metadata). The build fetches that current resource once; no as-of archive, historical snapshots, or publication ledger was supplied, so the descriptor is current_snapshot.",
+      "kind": "current_snapshot"
+    }
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written; no auxiliary evaluation files are shipped.",
+      "probes": [],
+      "rationale": "Each row is a distinct deduplicated application; no prior-application, prior-decision, address-history, label-derived rate or lag features are used, so no scored label can leak through a group rate."
+    },
+    "feature_evidence": {
+      "APPLICATION_TYPE": {
+        "availability": "Intake application class; current snapshot shows populated values but no historical field-stamp ledger is supplied.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values; programme description at https://open.toronto.ca/dataset/committee-of-adjustment-applications/.",
+        "status": "assumed"
+      },
+      "COMMUNITY": {
+        "availability": "Intake community name; current snapshot shows populated values.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "DESCRIPTION": {
+        "availability": "Applicant-supplied intake text; current snapshot shows populated values but content is not independently audited.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "IN_DATE": {
+        "availability": "Receipt date stamped at intake; used for the time column and fixed chronological split. Current snapshot does not prove historical publication lag.",
+        "source": "Observed header and parseable ISO datetime values in the City of Toronto CSV resource.",
+        "status": "verified"
+      },
+      "PLANNING_DISTRICT": {
+        "availability": "Intake planning district; current snapshot shows populated values.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "POSTAL": {
+        "availability": "Intake forward sortation area; current snapshot shows populated values.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "REFERENCE_FILE#": {
+        "availability": "Application reference present on each record; used as the stable shipped ID after deduplication. No historical join-key ledger was supplied.",
+        "source": "Observed header and non-empty values in the City of Toronto CSV resource; package metadata records 34,459 records.",
+        "status": "verified"
+      },
+      "SUB_TYPE": {
+        "availability": "Intake sub-category; current snapshot shows populated values but exact historical revision timing is not documented.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "WORK_TYPE": {
+        "availability": "Intake work category; current snapshot shows populated values but exact historical revision timing is not documented.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      },
+      "ZONING_DESIGNATION": {
+        "availability": "Intake zoning string; current snapshot shows populated values but historical stamping is assumed because no prose field dictionary is published.",
+        "source": "City of Toronto Committee of Adjustment CSV, observed header and sampled values.",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "Retrospective research, not a forecasting claim: the source is a current snapshot of closed applications, with no historical publication ledger or full-row availability record.",
+      "No official prose field dictionary: meanings are inferred from the City programme description and sampled values; SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are assumed to be intake-stamped.",
+      "The table is defined by closure, not filing, so pre-2017 filings appear only if they closed late; the 2017-07-01 floor and fixed windows handle this.",
+      "Refusal is a minority outcome, about 8% of Approved plus Refused records; plain accuracy is dominated by an always-approve rule and no ranking metric is measured here.",
+      "Deferred, Withdrawn, Approved with Conditions, blank and other decisions are excluded, conditioning the cohort on reaching a contested final decision.",
+      "DESCRIPTION is applicant-written and may contain personal detail; CONTACT fields are dropped but DESCRIPTION should be scrubbed before redistribution.",
+      "Ward fields are not used because of the 2018 boundary change; PLANNING_DISTRICT and COMMUNITY are used instead.",
+      "Repeat applications at the same address remain possible; no prior-application, prior-decision or address-history features are shipped, so no label-derived rate or persistence term is carried across rows.",
+      "Zoning and hearing practice changed over 2017-2023, so the chronological holdout is a distribution-shift test, not a clean replication.",
+      "Unknown decision values are never mapped to negative labels; rows with other decisions are excluded.",
+      "Measurements declare a unit and frame only for the shipped receipt timestamp and the shipped postal field; no numeric magnitude column is shipped, so no unit conversion, threshold or external standard applies to this task.",
+      "The receipt timestamp is carried as the shipped time column and is not a model input; no feature is derived from it beyond the split window assignment."
+    ],
+    "selection": {
+      "evidence": "Eligibility uses IN_DATE and the final decision only to define inclusion and label; the shipped inputs are application intake fields plus the applicant DESCRIPTION. Later hearing, appeal, OMB, status, final-date and contact fields are excluded from features. The prediction instant is IN_DATE, before a hearing date exists.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "The supplied resource is the live City of Toronto Closed Applications since 2017 CSV resource (34,459 records observed in the publisher package metadata). The build fetches that current resource once; no as-of archive, historical snapshots, or publication ledger was supplied, so the descriptor is current_snapshot.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "IN_DATE",
+  "expected_duplicate_ids": 0,
+  "features": [
+    "APPLICATION_TYPE",
+    "SUB_TYPE",
+    "WORK_TYPE",
+    "ZONING_DESIGNATION",
+    "PLANNING_DISTRICT",
+    "COMMUNITY",
+    "POSTAL",
+    "DESCRIPTION"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "REFERENCE_FILE#",
+    "DESCRIPTION",
+    "ZONING_DESIGNATION"
+  ],
+  "id_columns": [
+    "REFERENCE_FILE#"
+  ],
+  "label_source_columns": [
+    "C_OF_A_DESCISION"
+  ],
+  "measurements": [
+    {
+      "column": "IN_DATE",
+      "frame": "Application receipt timestamp stamped by the City when the file is opened; shipped verbatim as the time column and used only for split window assignment and the day-level event cluster.",
+      "unit": "ISO 8601 calendar datetime with year-month-day hour-minute-second and no timezone suffix"
+    },
+    {
+      "column": "POSTAL",
+      "frame": "Property location at intake reported as the forward sortation area, that is the first three characters of the Canadian postal code.",
+      "unit": "Canadian forward sortation area, letter-digit-letter prefix"
+    }
+  ],
+  "name": "toronto-coa-refusal",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "HEARING_DATE",
+    "TIME_OF_MEETING",
+    "MEETING_LOCATION",
+    "C_OF_A_DESCISION",
+    "ANYONE_OBJECT_AT_MEETING",
+    "APPEAL_EXPIRY_DATE",
+    "OMB_ORDER_DATE",
+    "OMB_DESCISION",
+    "NUMBER_OF_LOTS_CREATED",
+    "CONDITION_EXPIRY_DATE",
+    "STATUSDESC",
+    "FINALDATE",
+    "COMMUNITY_MEETING_DATE",
+    "COMMUNITY_MEETING_TIME",
+    "COMMUNITY_MEETING_LOCATION"
+  ],
+  "selection": {
+    "evidence": "Eligibility uses IN_DATE and the final decision only to define inclusion and label; the shipped inputs are application intake fields plus the applicant DESCRIPTION. Later hearing, appeal, OMB, status, final-date and contact fields are excluded from features. The prediction instant is IN_DATE, before a hearing date exists.",
+    "kind": "prediction_time"
+  },
+  "split_windows": {
+    "eval": {
+      "end": "2022-01-01T00:00:00.000",
+      "start": "2021-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-07-01T00:00:00.000",
+      "start": "2022-07-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2020-07-01T00:00:00.000",
+      "start": "2017-07-01T00:00:00.000"
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "refused",
+  "task": {
+    "features": [
+      {
+        "availability": "Set at intake when the application is registered; the current snapshot shows populated values but no historical field-stamp ledger is supplied.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Application class code recorded at intake; the sampled minor-variance records use MV. Other application classes may exist in the source and are not force-coded; a blank value removes the row under the frozen non-missing rule.",
+        "name": "APPLICATION_TYPE"
+      },
+      {
+        "availability": "Recorded on the intake record describing the application as filed; exact historical revision timing is not documented.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Intake sub-category of the proposal, for example New Res dwellings <= 3 units or Add/Alt to Existing Res <= 3 units. Treated as intake-stamped; the publication does not document staff revision timing.",
+        "name": "SUB_TYPE"
+      },
+      {
+        "availability": "Recorded on the intake record describing the scope of work; exact historical revision timing is not documented.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Work category recorded at intake, for example New R Building, R Addition or Other. Treated as intake-stamped; the publication does not provide a prose field dictionary.",
+        "name": "WORK_TYPE"
+      },
+      {
+        "availability": "Copied from the in-force zoning by-law at the time of application; current snapshot values are present but historical stamping is assumed.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Zoning by-law designation string for the property at filing, for example R (d0.6) (x931) (ZAP); it encodes the standards from which relief is sought. The string is long-tailed and high cardinality, so it is declared as such; missing values are excluded, not imputed.",
+        "name": "ZONING_DESIGNATION"
+      },
+      {
+        "availability": "Determined by the property location at intake; current snapshot values are present.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Administrative planning district determined at intake, mapping to the panel that hears the file. Ward fields are not shipped because ward boundaries changed in 2018.",
+        "name": "PLANNING_DISTRICT"
+      },
+      {
+        "availability": "Assigned from the property location at intake; current snapshot values are present.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Neighbourhood or community name recorded for the property at intake.",
+        "name": "COMMUNITY"
+      },
+      {
+        "availability": "Entered with the application address at intake; current snapshot values are present.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Forward sortation area recorded at intake, normally the first three characters of the postal code; treated as a coarse location feature, not a full address. Declared unit is that three-character locality frame.",
+        "name": "POSTAL"
+      },
+      {
+        "availability": "Submitted by the applicant as part of the application package; current snapshot values are present.",
+        "evidence_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c97254e-5460-4799-896f-c7823413c81c&limit=3",
+        "meaning": "Applicant-supplied free text describing the proposal and the relief sought. It is variable-length and noisy, so it is declared as high cardinality, and it may contain identifying detail, so it should be scrubbed before redistribution.",
+        "name": "DESCRIPTION"
+      }
+    ],
+    "population": "Applications in the City of Toronto Closed Applications since 2017 table with nonblank REFERENCE_FILE#, deduplicated on that reference keeping the row with the latest FINALDATE; IN_DATE on or after 2017-07-01; a final C_OF_A_DESCISION exactly Approved or Refused; and non-missing APPLICATION_TYPE, SUB_TYPE, WORK_TYPE, ZONING_DESIGNATION, PLANNING_DISTRICT, COMMUNITY, POSTAL, DESCRIPTION and IN_DATE. Rows failing any of those conditions are dropped. The 2017-07-01 floor is required because the table is defined by closure, not filing; earlier filings appear only if they closed late.",
+    "prediction_time": "At application receipt (IN_DATE), before any hearing date exists. Only intake-recorded attributes and the applicant DESCRIPTION are used. IN_DATE itself is shipped as the time column only, declared as a carry column, and is not a model input. Later fields are excluded: HEARING_DATE, TIME_OF_MEETING, MEETING_LOCATION, APPEAL_EXPIRY_DATE, OMB_ORDER_DATE, OMB_DESCISION, ANYONE_OBJECT_AT_MEETING, NUMBER_OF_LOTS_CREATED, CONDITION_EXPIRY_DATE, STATUSDESC, FINALDATE, COMMUNITY_MEETING_DATE, COMMUNITY_MEETING_TIME, COMMUNITY_MEETING_LOCATION, APPLICATION_URL, CONTACT_NAME, CONTACT_PHONE and CONTACT_EMAIL.",
+    "question": "Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?",
+    "simple_references": "Always-approve majority control (refusal is about 8% of decided records); per-filing-year refusal rate; per-PLANNING_DISTRICT, per-APPLICATION_TYPE and per-SUB_TYPE rate tables; a keyword rule over DESCRIPTION for common relief types. No persistence or autoregressive term: each application is a one-shot event and no prior-application, prior-decision or lag features are shipped.",
+    "usefulness": "The label is a discretionary adjudication, not a restatement of an input; the same zone and work type can be approved or refused depending on the relief requested and how the proposal is described. The zoning string and DESCRIPTION carry the substance of the request. Refusal is a minority outcome, so the task rewards ranking refusal risk above an approve-almost-everything rule."
+  },
+  "time_column": "IN_DATE",
+  "timing": {
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "City of Toronto Open Data current CSV resource; no historical publication schedule or period-end dates were supplied.",
+      "days_after_period_end": null,
+      "kind": "current_snapshot",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "IN_DATE",
+        "C_OF_A_DESCISION"
+      ],
+      "latest_period_used": null,
+      "rule": "After deduplication, retain applications with IN_DATE on or after 2017-07-01 and a final decision of Approved or Refused; exclude Deferred, Withdrawn, Approved with Conditions, blank and other decisions; assign to fixed half-open IN_DATE windows and discard purge-band or outside-window rows. This eligibility is outcome-conditioned and is not a historical forecasting claim."
+    }
+  },
+  "title": "Will a newly filed Toronto Committee of Adjustment application be refused? Forward refusal prediction at intake",
+  "vintage": {
+    "evidence": "The supplied resource is the live City of Toronto Closed Applications since 2017 CSV resource (34,459 records observed in the publisher package metadata). The build fetches that current resource once; no as-of archive, historical snapshots, or publication ledger was supplied, so the descriptor is current_snapshot.",
+    "kind": "current_snapshot"
+  },
+  "unit_validation": {
+    "checks": 2,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "92279aa7dfec260ba159e34c1ce24b36499b7b17e6692a2e1f197ef2f9fbb614"
+  },
+  "positive_events": {
+    "train": {
+      "positives": 569,
+      "distinct_events": 334
+    },
+    "eval": {
+      "positives": 127,
+      "distinct_events": 95
+    },
+    "holdout": {
+      "positives": 113,
+      "distinct_events": 82
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "38365db1bbd659d5bae04a38f933882a9f7614dd185ac8be8575e8249a964bd6",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "9972ea63391d7b22372503ade2dd13263eb0c4286a496bb8dd6e23fc161c0572",
+    "all_results_sha256": "5abd3eb9742c1f7cf0f332db1359cdd86c34a44b40b201b2d8f94e1c743827a0",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "98a4ac561e518dfc324b8e4525233fa864031754d642a21fa828bd5b401d16f3",
+        "bytes": 245614
+      },
+      "results-0001.jsonl": {
+        "sha256": "381582c39d1aa01b01ae67201aa46d1b8247ac106dfe9698c8e4d523e0d103b5",
+        "bytes": 8758
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 954,
+      "supervised": 220
+    },
+    "constant_or_uncovered": {
+      "statistical": 81,
+      "supervised": 93
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}
