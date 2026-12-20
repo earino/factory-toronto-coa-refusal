@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-5620980a6bd64d3e**
+
+[Dataset website](https://earino.github.io/factory-toronto-coa-refusal/versions/v-5620980a6bd64d3e/) · [GitHub release](https://github.com/earino/factory-toronto-coa-refusal/releases/tag/v-5620980a6bd64d3e) · [Hugging Face](https://huggingface.co/datasets/earino/factory-toronto-coa-refusal/tree/v-5620980a6bd64d3e) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: d5081c18c17c7801c958d7afeee9e4dc1a38b316dc92778b9da7462935182ac0
+<!-- /dataset-factory:links -->
+
 # Will a newly filed Toronto Committee of Adjustment application be refused? Forward refusal prediction at intake
 
 Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?

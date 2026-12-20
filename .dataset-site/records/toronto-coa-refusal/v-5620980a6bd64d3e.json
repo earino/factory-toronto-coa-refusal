@@ -1,0 +1,321 @@
+{
+  "artifact_version": "d5081c18c17c7801c958d7afeee9e4dc1a38b316dc92778b9da7462935182ac0",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 786,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "ba52010a493a71fe50400403660d0447929e91ea5f9ad004c7e396e75ef0ee64"
+    },
+    "LICENSE.md": {
+      "bytes": 935,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "399358f91969904a166c30a07d4be0425510c0323f425579a4d1ce2723e689d0"
+    },
+    "README.md": {
+      "bytes": 7054,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/README.md",
+      "hf_path": "README.md",
+      "sha256": "da35024e28290ea7006b3feaa356a4caeb65eb7f52d3db05fa8dc297a5d77f0d"
+    },
+    "SOURCES.json": {
+      "bytes": 997,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "3e883e2ce9a65b0865f60668eefe94e4ef8053b45b2f21a7942fbdfc3d7e3b59"
+    },
+    "evaluation.json": {
+      "bytes": 1409,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "6f189b635924112adc6d88b71d838f79a6e2d0a487ef69df5daeafb2fc896fbd"
+    },
+    "extract__meta.json": {
+      "bytes": 1489,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "d9e77d71d6e1172f3b0dc0b1c1848152d359f3ce9a715327ee0a82a2921170f0"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 576863,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "8b29fa5fefa5cc8e1a06b23104b5191902e7be9e1120ae6b615d620845104826"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 690770,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "e7df2c8b184c1828f0039254dbcbef0b94cefa63b79aeddf47d997593f5ff646"
+    },
+    "extract__public__train.csv": {
+      "bytes": 1728766,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "4051ff62ab3cb539eda28dd811973b84400828c273d93ff65d1ba5ccfe3b0ade"
+    },
+    "extract__quality.json": {
+      "bytes": 22188,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "ac0dc52f32bc7e808e6bd823d101c7782f932f61b48574177b383932d26d0772"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 17353,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "1374832992845c490d999491b9ea6792867b834fa2baf2d29eb0e51c898b1d44"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 17755,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "56628edb3160585198a6af9e657122781107b3ca931318c56b1be25ce1d43bb4"
+    },
+    "reproduction__construction.json": {
+      "bytes": 23960,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "bdb19fff391d0a163bdb5cd17c9e7ba0e1a8a99b91e06447cba406b482172cdd"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "308c2c10179775021340b449ae16702f96a833d98c5be9dcb21b35c65b01a69b"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 17122,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "0fb944770b4fbac0f07c2c66ccdf173bc99dc1286e754d18224f47c8e874c767"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 6405,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 5924,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "92279aa7dfec260ba159e34c1ce24b36499b7b17e6692a2e1f197ef2f9fbb614"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 2676662,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "d9b6e31332a291a4c3bc508ad33933860ad6645f5bf12553cf421f0d9f5d604e"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-toronto-coa-refusal/releases/download/v-5620980a6bd64d3e/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.46852500786104906,
+      "Validation calendar_identity brier": 0.04893833339187365,
+      "Validation full_model auc": 0.536786467973924,
+      "Validation full_model brier": 0.04898049643598454,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.0486458550265832
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "toronto-coa-refusal",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "City of Toronto (City of Toronto Open Data Portal)",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-toronto-coa-refusal",
+  "hf_repository": "earino/factory-toronto-coa-refusal",
+  "licenses": {
+    "attribution": "Contains information licensed under the Open Government Licence – Toronto.",
+    "citation": "",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "Open Government Licence - Toronto (version 1.0)"
+  },
+  "limitations": [
+    "Refusal is a minority outcome (2,362 of 29,568 Approved+Refused records, about 8%), so plain accuracy is dominated by an always-approve rule; the task is only informative under ranking or threshold metrics, which are not measured here.",
+    "The resource is defined by closure, not filing: pre-2017 filings appear only if they closed late, so they are excluded. The earliest row is a 2000 filing with a blank decision and STATUSDESC 'Cancelled'.",
+    "Withdrawn, deferred, 'Approved with Conditions' and blank-decision records are excluded, which conditions the cohort on reaching a contested decision; withdrawal may itself follow an expected refusal.",
+    "No official prose field dictionary is published: the CKAN schema gives names and types only, so meanings here are inferred from the City's programme description and from sampled values. The source misspells C_OF_A_DESCISION and OMB_DESCISION; those names are preserved literally.",
+    "The publication does not state exactly when SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are stamped. They are treated as intake fields because they describe the application as filed, but if staff revise them during review this would be a mild post-decision-instant leak.",
+    "WARD_NUMBER and WARD_NAME are not comparable across the 2018 ward-boundary change, so ward is not used as a feature; PLANNING_DISTRICT and COMMUNITY are used instead.",
+    "Zoning and policy changed materially over the window (ZAP-era designations, the 2023 multiplex rules, COVID-era virtual hearings), so the chronological holdout is a real distribution shift, not a clean replication.",
+    "'Approved' is coarse: conditions attached to an approval are not captured, and 'Approved with Conditions' exists as a separate, rare value (23 records).",
+    "DESCRIPTION is applicant-written, varies in length and specificity, and can omit the actual variance requested, so it is a noisy text feature.",
+    "Repeat applications at the same address exist. No prior-application, prior-decision or address-history features are used, but residual dependence between rows remains possible.",
+    "OGL-Toronto excludes personal information and third-party rights. The CONTACT_* columns are dropped, but DESCRIPTION is applicant-authored and may contain identifying detail such as names, so it should be scrubbed before any redistribution of the derived dataset.",
+    "Retrospective research, not a forecasting claim: the source is a current snapshot of closed applications, with no historical publication ledger or full-row availability record.",
+    "No official prose field dictionary: meanings are inferred from the City programme description and sampled values; SUB_TYPE, WORK_TYPE and ZONING_DESIGNATION are assumed to be intake-stamped.",
+    "The table is defined by closure, not filing, so pre-2017 filings appear only if they closed late; the 2017-07-01 floor and fixed windows handle this.",
+    "Refusal is a minority outcome, about 8% of Approved plus Refused records; plain accuracy is dominated by an always-approve rule and no ranking metric is measured here.",
+    "Deferred, Withdrawn, Approved with Conditions, blank and other decisions are excluded, conditioning the cohort on reaching a contested final decision.",
+    "DESCRIPTION is applicant-written and may contain personal detail; CONTACT fields are dropped but DESCRIPTION should be scrubbed before redistribution.",
+    "Ward fields are not used because of the 2018 boundary change; PLANNING_DISTRICT and COMMUNITY are used instead.",
+    "Repeat applications at the same address remain possible; no prior-application, prior-decision or address-history features are shipped, so no label-derived rate or persistence term is carried across rows.",
+    "Zoning and hearing practice changed over 2017-2023, so the chronological holdout is a distribution-shift test, not a clean replication.",
+    "Unknown decision values are never mapped to negative labels; rows with other decisions are excluded.",
+    "Measurements declare a unit and frame only for the shipped receipt timestamp and the shipped postal field; no numeric magnitude column is shipped, so no unit conversion, threshold or external standard applies to this task.",
+    "The receipt timestamp is carried as the shipped time column and is not a model input; no feature is derived from it beyond the split window assignment.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?",
+      "Population: Applications in the City of Toronto Closed Applications since 2017 table with nonblank REFERENCE_FILE#, deduplicated on that reference keeping the row with the latest FINALDATE; IN_DATE on or after 2017-07-01; a final C_OF_A_DESCISION exactly Approved or Refused; and non-missing APPLICATION_TYPE, SUB_TYPE, WORK_TYPE, ZONING_DESIGNATION, PLANNING_DISTRICT, COMMUNITY, POSTAL, DESCRIPTION and IN_DATE. Rows failing any of those conditions are dropped. The 2017-07-01 floor is required because the table is defined by closure, not filing; earlier filings appear only if they closed late.",
+      "Target: 1 if C_OF_A_DESCISION equals 'Refused' on the application's final Committee of Adjustment record; 0 if it equals 'Approved'. Records whose C_OF_A_DESCISION is 'Deferred', 'Withdrawn', 'Approved with Conditions', or blank are dropped, not treated as negatives.",
+      "Prediction time: At application receipt (IN_DATE), before any hearing date exists. Only intake-recorded attributes and the applicant DESCRIPTION are used. IN_DATE itself is shipped as the time column only, declared as a carry column, and is not a model input. Later fields are excluded: HEARING_DATE, TIME_OF_MEETING, MEETING_LOCATION, APPEAL_EXPIRY_DATE, OMB_ORDER_DATE, OMB_DESCISION, ANYONE_OBJECT_AT_MEETING, NUMBER_OF_LOTS_CREATED, CONDITION_EXPIRY_DATE, STATUSDESC, FINALDATE, COMMUNITY_MEETING_DATE, COMMUNITY_MEETING_TIME, COMMUNITY_MEETING_LOCATION, APPLICATION_URL, CONTACT_NAME, CONTACT_PHONE and CONTACT_EMAIL.",
+      "Splits: Chronological by IN_DATE, whole filing windows per split, no shuffling: train 2017-07-01 to 2020-06-30; purge 2020-07-01 to 2020-12-31; eval 2021-01-01 to 2021-12-31; purge 2022-01-01 to 2022-06-30; holdout 2022-07-01 to 2023-06-30. Rows outside these windows and rows inside the purge bands are discarded. The purge bands exist because a slow decision can straddle a boundary and because hearing practice changed during 2020-2021.",
+      "Outcome horizon: The panel's decision after a public hearing. In sampled 2026 records the hearing fell roughly two to three months after IN_DATE (e.g. IN_DATE 2026-06-26 to HEARING_DATE 2026-08-19), with FINALDATE later still; the label is read from the closed record, never from the prediction-time row.",
+      "Inputs: APPLICATION_TYPE: Application class code recorded at intake; the sampled minor-variance records use MV. Other application classes may exist in the source and are not force-coded; a blank value removes the row under the frozen non-missing rule.; SUB_TYPE: Intake sub-category of the proposal, for example New Res dwellings <= 3 units or Add/Alt to Existing Res <= 3 units. Treated as intake-stamped; the publication does not document staff revision timing.; WORK_TYPE: Work category recorded at intake, for example New R Building, R Addition or Other. Treated as intake-stamped; the publication does not provide a prose field dictionary.; ZONING_DESIGNATION: Zoning by-law designation string for the property at filing, for example R (d0.6) (x931) (ZAP); it encodes the standards from which relief is sought. The string is long-tailed and high cardinality, so it is declared as such; missing values are excluded, not imputed.; PLANNING_DISTRICT: Administrative planning district determined at intake, mapping to the panel that hears the file. Ward fields are not shipped because ward boundaries changed in 2018.; COMMUNITY: Neighbourhood or community name recorded for the property at intake.; POSTAL: Forward sortation area recorded at intake, normally the first three characters of the postal code; treated as a coarse location feature, not a full address. Declared unit is that three-character locality frame.; DESCRIPTION: Applicant-supplied free text describing the proposal and the relief sought. It is variable-length and noisy, so it is declared as high cardinality, and it may contain identifying detail, so it should be scrubbed before redistribution."
+    ],
+    "title": "Toronto Coa Refusal"
+  },
+  "publication_commits": {
+    "github": "34d2af6673bf7e89d90932a58c78e2ff62e8fe24",
+    "huggingface": "c4384b62ed7680a90aef3c42104a1601dff8bd45"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "f89e8146c42882e4d00651ae4785909315a031ffe2bd97d06fc7dad730964e00",
+  "release_date": "2026-12-20",
+  "release_schema": "factory-1",
+  "release_tag": "v-5620980a6bd64d3e",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "City of Toronto (City of Toronto Open Data Portal)",
+    "url": "https://open.toronto.ca/dataset/committee-of-adjustment-applications/"
+  },
+  "splits": {
+    "eval": {
+      "rows": 2556
+    },
+    "holdout": {
+      "rows": 1968
+    },
+    "train": {
+      "rows": 6505
+    }
+  },
+  "summary": "Will a newly filed Committee of Adjustment application for a minor variance or consent be refused when the panel decides it?",
+  "task_type": "binary-classification",
+  "title": "Toronto Coa Refusal",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-toronto-coa-refusal",
+    "github_release": "https://github.com/earino/factory-toronto-coa-refusal/releases/tag/v-5620980a6bd64d3e",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-toronto-coa-refusal",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-toronto-coa-refusal/tree/v-5620980a6bd64d3e",
+    "version": "https://earino.github.io/factory-toronto-coa-refusal/versions/v-5620980a6bd64d3e/",
+    "website": "https://earino.github.io/factory-toronto-coa-refusal/"
+  }
+}
